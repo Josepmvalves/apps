@@ -77,7 +77,32 @@ P = {"maps": (MAPS, [
  ("المشتريات", "تتولى Apple أو Google الدفع. لا يصلنا اسمك ولا بيانات الدفع."),
  ("تقارير الأعطال", "إذا اخترت في إعدادات هاتفك مشاركة التقارير مع المطورين، فقد تصلنا تقارير تقنية لا تحتوي على اسمك ولا على أدعيتك."),
  ("الأذونات", "الإشعارات فقط، وفقط إذا فعّلت التذكيرات. لا يطلب التطبيق موقعك أبدًا."),
- ("الحذف", "افتح الإعدادات في التطبيق واختر «احذف كل شيء على هذا الهاتف»، أو احذف التطبيق.")], "المساعدة", "لديك سؤال أو مشكلة أو وجدت خطأ في دعاء؟ اكتب إلى {email}.")])}
+ ("الحذف", "افتح الإعدادات في التطبيق واختر «احذف كل شيء على هذا الهاتف»، أو احذف التطبيق.")], "المساعدة", "لديك سؤال أو مشكلة أو وجدت خطأ في دعاء؟ اكتب إلى {email}.")]),
+"nestpaper": ("Nestpaper", [
+("en", "English", "Privacy and help", "{app} does not collect any data about you or your family. There is no account, advertising or tracking, and we run no server.", [
+ ("What stays on your iPhone", "Your paper’s name, the family names, your stories and copies of the photos you picked. We cannot see any of it."),
+ ("Photos", "The app only sees the photos you pick, never your whole library. It removes the place where they were taken from its copies. Finding faces, so that nobody is cropped out, happens on the iPhone."),
+ ("Printing and sending", "When you print or send a PDF, it goes only where you send it."),
+ ("Backups", "If you back up your iPhone, Apple may keep a copy under its own terms."),
+ ("Purchases", "Apple handles the payment. We do not receive your name or payment details."),
+ ("Crash reports", "If you chose in your iPhone’s settings to share reports with app developers, Apple may send us technical reports. They do not contain your name, photos or stories."),
+ ("Deleting", "You can delete a story or an issue in the app. Deleting the app deletes everything it saved.")], "Help", "Questions or problems? Write to {email}."),
+("pt-BR", "Português", "Privacidade e ajuda", "O {app} não coleta nenhum dado sobre você nem sobre sua família. Não há conta, anúncios nem rastreamento, e não temos servidor.", [
+ ("O que fica no seu iPhone", "O nome do jornal, os nomes da família, suas histórias e cópias das fotos que você escolheu. Não temos acesso a nada disso."),
+ ("Fotos", "O app só vê as fotos que você escolhe, nunca a fototeca inteira. Ele remove das cópias o local onde foram tiradas. A busca por rostos, para que ninguém fique cortado, acontece no iPhone."),
+ ("Imprimir e enviar", "Quando você imprime ou envia um PDF, ele vai somente para onde você o mandar."),
+ ("Backups", "Se você faz backup do iPhone, a Apple pode guardar uma cópia conforme seus próprios termos."),
+ ("Compras", "A Apple cuida do pagamento. Não recebemos seu nome nem seus dados de pagamento."),
+ ("Relatórios de falhas", "Se você escolheu, nos ajustes do iPhone, compartilhar relatórios com desenvolvedores, a Apple pode nos enviar relatórios técnicos. Eles não contêm seu nome, suas fotos nem suas histórias."),
+ ("Apagar", "Você pode apagar uma notícia ou uma edição no app. Ao apagar o app, tudo o que ele salvou é apagado.")], "Ajuda", "Dúvidas ou problemas? Escreva para {email}."),
+("es-419", "Español", "Privacidad y ayuda", "{app} no recopila ningún dato sobre ti ni sobre tu familia. No hay cuenta, anuncios ni rastreo, y no tenemos servidor.", [
+ ("Lo que queda en tu iPhone", "El nombre del periódico, los nombres de la familia, tus historias y copias de las fotos que elegiste. No podemos ver nada de eso."),
+ ("Fotos", "La app solo ve las fotos que eliges, nunca toda tu fototeca. Quita de sus copias el lugar donde se tomaron. La búsqueda de rostros, para que nadie quede cortado, ocurre en el iPhone."),
+ ("Imprimir y enviar", "Cuando imprimes o envías un PDF, va solo a donde tú lo mandas."),
+ ("Copias de seguridad", "Si haces una copia de seguridad del iPhone, Apple puede guardar una copia según sus propios términos."),
+ ("Compras", "Apple se encarga del pago. No recibimos tu nombre ni tus datos de pago."),
+ ("Informes de fallas", "Si elegiste en la configuración del iPhone compartir informes con los desarrolladores, Apple puede enviarnos informes técnicos. No contienen tu nombre, tus fotos ni tus historias."),
+ ("Eliminar", "Puedes eliminar una noticia o una edición en la app. Al eliminar la app se elimina todo lo que guardó.")], "Ayuda", "¿Preguntas o problemas? Escribe a {email}.")])}
 CSS = "body{font:18px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem;color:#1b2138;background:#fbfbfd}h1{font-size:1.9rem;margin:.5rem 0}h2{font-size:1.5rem;margin-top:3rem}h3{font-size:1.05rem;margin:1.4rem 0 .2rem}p{margin:.2rem 0}nav a{display:inline-block;padding:.5rem .8rem .5rem 0}a{color:#2b3a73}@media(prefers-color-scheme:dark){body{background:#10142a;color:#e6e8f3}a{color:#b5c2f5}}"
 e = html.escape; ready = bool(WHO and "@" in EMAIL); mail = f'<a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>' if ready else "[support email]"
 def page(title, body): return f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>{e(title)}</title><style>{CSS}</style><body>{body}</body></html>\n'
