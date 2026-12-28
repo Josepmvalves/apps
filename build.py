@@ -1,7 +1,7 @@
-"""Builds the public privacy and help pages. Not published yet: it needs José's OK, a contact name and a support email.
-python -X utf8 build.py   (fails until the contact details below are filled in)"""
-import html, os, sys
-WHO, EMAIL, UPDATED = "", "", "28 December 2026"
+"""Builds the public privacy and help pages. Published with GitHub Pages from this folder.
+python -X utf8 build.py   (stops if a placeholder, a language or the contact details are missing)"""
+import html, os, re, sys
+WHO, EMAIL, UPDATED = "Jose Pedro Alves", "jose.pedro.developer@gmail.com", "28 December 2026"
 MAPS = "Mapamigo"
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 # language: (label, direction, page title, no-data line, [(heading, text)...], help heading, help text)
@@ -106,7 +106,10 @@ P = {"maps": (MAPS, [
 CSS = "body{font:18px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem;color:#1b2138;background:#fbfbfd}h1{font-size:1.9rem;margin:.5rem 0}h2{font-size:1.5rem;margin-top:3rem}h3{font-size:1.05rem;margin:1.4rem 0 .2rem}p{margin:.2rem 0}nav a{display:inline-block;padding:.5rem .8rem .5rem 0}a{color:#2b3a73}@media(prefers-color-scheme:dark){body{background:#10142a;color:#e6e8f3}a{color:#b5c2f5}}"
 e = html.escape; ready = bool(WHO and "@" in EMAIL); mail = f'<a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>' if ready else "[support email]"
 def page(title, body): return f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>{e(title)}</title><style>{CSS}</style><body>{body}</body></html>\n'
-def save(p, t): os.makedirs(os.path.dirname(p) or ".", exist_ok=True); open(p, "w", encoding="utf8", newline="\n").write(t)
+def save(p, t):
+    left = re.findall(r"\{\w*\}|\[(?:name|support email)\]", t.split("</style>")[1])
+    if ready and left: sys.exit(f"{p}: unfilled placeholder {left}")
+    os.makedirs(os.path.dirname(p) or ".", exist_ok=True); open(p, "w", encoding="utf8", newline="\n").write(t)
 for slug, (app, langs) in P.items():
     assert len({len(l[4]) for l in langs}) == 1, slug
     b = f"<h1>{e(app)}</h1><nav>" + "".join(f'<a href="#{c}" lang="{c}">{e(n)}</a>' for c, n, *_ in langs) + "</nav>"
