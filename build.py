@@ -2,7 +2,7 @@
 python -X utf8 build.py   (fails until the contact details below are filled in)"""
 import html, os, sys
 WHO, EMAIL, UPDATED = "", "", "28 December 2026"
-MAPS = "Map Pieces"
+MAPS = "Mapamigo"
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 # language: (label, direction, page title, no-data line, [(heading, text)...], help heading, help text)
 P = {"maps": (MAPS, [
